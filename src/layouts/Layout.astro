@@ -1,5 +1,10 @@
 ---
 import '@fontsource-variable/onest';
+import '@fontsource/chakra-petch/500.css';
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/chakra-petch/700.css';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -16,36 +21,83 @@ const { title, description } = Astro.props;
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#0a0a0b" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 	</head>
-	<body>
-		<div class="absolute top-0 z-[-2] h-screen w-screen bg-neutral-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"></div>
-		<Header />		
+	<body class="grain font-sans antialiased">
+		<!-- Ambient background -->
+		<div aria-hidden="true" class="fixed inset-0 -z-10 overflow-hidden">
+			<div id="spot" class="spotlight absolute top-0 left-0 size-[700px] -translate-x-1/2 -translate-y-1/2 will-change-transform"></div>
+			<div class="absolute -top-60 left-[15%] h-[700px] w-[900px] [background:radial-gradient(closest-side,rgb(25_227_255/0.16),transparent)]"></div>
+			<div class="absolute top-10 -right-40 h-[620px] w-[760px] [background:radial-gradient(closest-side,rgb(255_45_149/0.14),transparent)]"></div>
+			<div
+				class="absolute inset-0 opacity-[0.35] [background-image:linear-gradient(to_right,rgb(25_227_255/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(25_227_255/0.05)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000,transparent)]"
+			>
+			</div>
+		</div>
+
+		<Header />
 		<slot />
 		<Footer />
+
+		<script is:inline>
+			// Scroll reveal
+			const io = new IntersectionObserver(
+				(entries) => {
+					for (const e of entries) {
+						if (e.isIntersecting) {
+							e.target.classList.add('is-in');
+							io.unobserve(e.target);
+						}
+					}
+				},
+				{ threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+			);
+			document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+			// Global cursor spotlight + per-card glow
+			const spot = document.getElementById('spot');
+			let sx = 0, sy = 0, ticking = false;
+			window.addEventListener('pointermove', (e) => {
+				sx = e.clientX;
+				sy = e.clientY;
+				if (ticking) return;
+				ticking = true;
+				requestAnimationFrame(() => {
+					spot.style.transform = `translate3d(${sx}px, ${sy}px, 0) translate(-50%, -50%)`;
+					ticking = false;
+				});
+			}, { passive: true });
+			document.querySelectorAll('.glow-card').forEach((card) => {
+				card.addEventListener('pointermove', (e) => {
+					const r = card.getBoundingClientRect();
+					card.style.setProperty('--cx', e.clientX - r.left + 'px');
+					card.style.setProperty('--cy', e.clientY - r.top + 'px');
+				});
+			});
+
+			// Active nav link
+			const links = [...document.querySelectorAll('[data-nav]')];
+			const spy = new IntersectionObserver(
+				(entries) => {
+					for (const e of entries) {
+						if (!e.isIntersecting) continue;
+						links.forEach((l) =>
+							l.toggleAttribute('data-active', l.getAttribute('href') === '#' + e.target.id)
+						);
+					}
+				},
+				{ rootMargin: '-45% 0px -50% 0px' }
+			);
+			links.forEach((l) => {
+				const t = document.querySelector(l.getAttribute('href'));
+				if (t) spy.observe(t);
+			});
+		</script>
 	</body>
 </html>
-<style is:global>
-	:root {
-		color-scheme: light dark;
-	}
-	html {
-		font-family: "Onest Variable",system-ui, sans-serif;
-		scroll-behavior: smooth;
-	}
-	body{
-		background: #050505;
-		display: flex;
-		flex-direction: column;		
-		min-height: 100vh;	
-	}
-
-	@media (prefers-reduced-motion:reduce){
-		html{
-			scroll-behavior: auto;
-		}
-	}
-</style>

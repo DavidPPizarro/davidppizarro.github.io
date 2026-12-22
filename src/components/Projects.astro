@@ -5,87 +5,77 @@ import JavaScriptIcon from '../icons/JavaScript.astro';
 import MySqlIcon from '../icons/MySql.astro';
 import PhpIcon from '../icons/Php.astro';
 import PythonIcon from '../icons/Python.astro';
-import NodeIcon from '../icons/Node.astro'
+import NodeIcon from '../icons/Node.astro';
+import GitHubIcon from '../icons/GitHub.astro';
 
 const TAGS = {
-    CSS: {
-        name: 'CSS',
-        class: 'bg-black text-white',
-        icon: CssIcon,
-    },
-    ELECTRON: {
-        name: 'Electron',
-        class: 'bg-black text-white',
-        icon: ElectronIcon,
-    },
-    JAVASCRIPT:{
-        name: 'JavaScript',
-        class: 'bg-black text-white',
-        icon: JavaScriptIcon,
-    },
-    NODE:{
-        name: 'Node.js',
-        class: 'bg-black text-white',
-        icon: NodeIcon,
-    },
-    PYTHON:{
-        name: 'Python',
-        class: 'bg-black text-white',
-        icon: PythonIcon,
-    },
-    MYSQL:{
-        name: 'MySQL',
-        class: 'bg-black text-white',
-        icon: MySqlIcon,
-    },
-    PHP:{
-        name: 'Php',
-        class: 'bg-black text-white',
-        icon: PhpIcon,
-    }
-}
+	CSS: { name: 'CSS', icon: CssIcon },
+	ELECTRON: { name: 'Electron', icon: ElectronIcon },
+	JAVASCRIPT: { name: 'JavaScript', icon: JavaScriptIcon },
+	NODE: { name: 'Node.js', icon: NodeIcon },
+	PYTHON: { name: 'Python', icon: PythonIcon },
+	MYSQL: { name: 'MySQL', icon: MySqlIcon },
+	PHP: { name: 'PHP', icon: PhpIcon },
+};
 
-const PROJECTS = 
-[
-    {
-        title: 'Electron App - Gestión de Asociados',
-        description: 'Esta aplicación de escritorio está desarrollada en Electron y tiene como objetivo gestionar los pagos y deudas de los socios. La interfaz es intuitiva y permite a los usuarios administrar sus pagos de manera eficiente.',
-        link: '#',
-        github: 'https://github.com/DavidPPizarro/Gest.-Asociados-Electron',
-        image: '/projects/electron.webp',
-        tags: [TAGS.ELECTRON,TAGS.CSS,TAGS.JAVASCRIPT,TAGS.MYSQL,TAGS.NODE],
-    },
-    {
-        title: 'PDF Management System',
-        description: 'Este sistema está diseñado para almacenar y encriptar archivos PDF de manera segura. Además, soporta almacenamiento RAID para garantizar la redundancia y la seguridad de los datos. El backend está desarrollado en PHP y se utiliza Python para generar resúmenes de los archivos PDF.',
-        link: '#',
-        github: 'https://github.com/DavidPPizarro/Gesti-n-de-Documentos',
-        image: '/projects/docs.webp',
-        tags: [TAGS.PHP,TAGS.CSS,TAGS.JAVASCRIPT,TAGS.MYSQL,TAGS.PYTHON],
-    }
-]
+const PROJECTS = [
+	{
+		title: 'Gestión de Asociados',
+		kind: 'App de escritorio · Electron',
+		description:
+			'Aplicación de escritorio para gestionar los pagos y deudas de los socios, con una interfaz intuitiva para administrarlos de manera eficiente.',
+		github: 'https://github.com/DavidPPizarro/Gest.-Asociados-Electron',
+		image: '/projects/electron.webp',
+		tags: [TAGS.ELECTRON, TAGS.CSS, TAGS.JAVASCRIPT, TAGS.MYSQL, TAGS.NODE],
+	},
+	{
+		title: 'PDF Management System',
+		kind: 'Sistema web · Seguridad',
+		description:
+			'Almacena y encripta archivos PDF de forma segura, con almacenamiento RAID para garantizar redundancia. Backend en PHP y Python para generar resúmenes de los documentos.',
+		github: 'https://github.com/DavidPPizarro/Gesti-n-de-Documentos',
+		image: '/projects/docs.webp',
+		tags: [TAGS.PHP, TAGS.CSS, TAGS.JAVASCRIPT, TAGS.MYSQL, TAGS.PYTHON],
+	},
+];
 ---
-{
-    PROJECTS.map(({image, title, description, tags}) => (
-        <article>
-            <h3 class="text-2xl font-semibold text-yellow-200 mb-2"></h3>{title}</h3>
-            <p class="text-lg mb-4 text-pretty">{description}</p>
-            <ul class="flex gap-x-2 flex-row">
-                {tags.map(tag => (
-                    <li>
-                        <span class=`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2`>
-                        <tag.icon class="size-6"/>
-                        {tag.name}                
-                        </span>
-                    </li>
-                ))
-                }
-            </ul>
-            <img 
-            class="rounded shadow-2xl shadow-white/10"
-            src={image} 
-            alt={`Captura de pantalla del proyecto ${image}`}>
-        </article>
-    ))
-}
 
+<div class="grid gap-6 lg:grid-cols-2">
+	{
+		PROJECTS.map((p, i) => (
+			<article class="glow-card reveal group overflow-hidden rounded-lg" style={`--d:${i * 120}ms`}>
+				<a href={p.github} target="_blank" rel="noopener noreferrer" class="block h-full">
+					<div class="relative aspect-[16/10] overflow-hidden border-b border-line bg-ink-3">
+						<img
+							src={p.image}
+							alt={`Captura de pantalla del proyecto ${p.title}`}
+							loading="lazy"
+							class="size-full object-cover object-top transition duration-700 ease-out group-hover:scale-[1.04]"
+						/>
+						<div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"></div>
+						<span class="absolute top-4 right-4 inline-flex items-center gap-2 rounded-full bg-ink/70 px-3 py-1.5 font-mono text-xs text-bone backdrop-blur">
+							<span class="size-3.5 [&>svg]:size-full"><GitHubIcon /></span>
+							Código
+						</span>
+					</div>
+					<div class="p-6 sm:p-8">
+						<p class="font-mono text-xs uppercase tracking-[0.18em] text-cyan">{p.kind}</p>
+						<h3 class="mt-3 flex items-baseline justify-between gap-4 font-display text-3xl text-bone">
+							{p.title}
+							<span class="text-xl text-mute transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-cyan" aria-hidden="true">↗</span>
+						</h3>
+						<p class="mt-4 text-pretty leading-relaxed text-mute">{p.description}</p>
+						<ul class="mt-6 flex flex-wrap gap-2">
+							{p.tags.map((t) => (
+								<li class="flex items-center gap-2 rounded-full border border-line bg-white/[0.03] py-1 pr-3 pl-2 text-xs text-bone/85">
+									<span class="size-4 [&>svg]:size-full"><t.icon /></span>
+									{t.name}
+								</li>
+							))}
+						</ul>
+					</div>
+				</a>
+			</article>
+		))
+	}
+</div>

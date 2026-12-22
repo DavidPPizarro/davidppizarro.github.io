@@ -1,0 +1,19 @@
+---
+const STATS = [
+	{ value: '~3', label: 'años construyendo software en producción' },
+	{ value: '10+', label: 'microservicios desplegados en AWS' },
+	{ value: '256ms', label: 'respuesta de API, desde 2 s (−87%)' },
+	{ value: '100+', label: 'pedidos concurrentes por hora' },
+];
+---
+
+<dl class="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line lg:grid-cols-4">
+	{
+		STATS.map((s, i) => (
+			<div class="reveal bg-ink-2 p-6 sm:p-8" style={`--d:${i * 90}ms`}>
+				<dd class="font-display text-4xl text-bone sm:text-5xl">{s.value}</dd>
+				<dt class="mt-2 text-sm leading-snug text-mute">{s.label}</dt>
+			</div>
+		))
+	}
+</dl>
