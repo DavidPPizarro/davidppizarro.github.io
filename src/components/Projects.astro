@@ -68,12 +68,12 @@ const PROJECTS =
 {
     PROJECTS.map(({image, title, description, tags}) => (
         <article>
-            <h3 class="text-2xl font-semibold text-yellow-200 mb-2"></h3>{title}</h3>
+            <h3 class="text-2xl font-semibold text-yellow-200 mb-2">{title}</h3>
             <p class="text-lg mb-4 text-pretty">{description}</p>
             <ul class="flex gap-x-2 flex-row">
                 {tags.map(tag => (
                     <li>
-                        <span class=`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2`>
+                        <span class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2`}>
                         <tag.icon class="size-6"/>
                         {tag.name}                
                         </span>
@@ -82,9 +82,9 @@ const PROJECTS =
                 }
             </ul>
             <img 
-            class="rounded shadow-2xl shadow-white/10"
+            class="rounded-sm shadow-2xl shadow-white/10"
             src={image} 
-            alt={`Captura de pantalla del proyecto ${image}`}>
+            alt={`Captura de pantalla del proyecto ${image}`} />
         </article>
     ))
 }
