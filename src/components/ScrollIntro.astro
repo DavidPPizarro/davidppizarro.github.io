@@ -10,16 +10,26 @@ const PLATE = `M-3000 -3000H3000V3000H-3000Z${DP_PATH}`;
 
 <section id="intro" class="relative h-[420vh]" aria-label="Introducción">
 	<div class="sticky top-0 h-screen overflow-hidden bg-ink">
-		<img
-			id="dp-scene"
-			src="/scene.webp"
-			alt=""
-			width="2400"
-			height="1350"
-			decoding="async"
-			fetchpriority="high"
-			class="absolute inset-0 size-full origin-[47%_43%] object-cover will-change-transform"
-		/>
+		<div id="dp-scene" class="absolute inset-0 origin-[50%_45%] will-change-transform">
+			<img
+				src="/scene.webp"
+				alt=""
+				width="2400"
+				height="1350"
+				decoding="async"
+				fetchpriority="high"
+				class="absolute inset-0 size-full object-cover"
+			/>
+			<!-- Hologram blocks being "built": own GPU layer, opacity/transform only -->
+			<img
+				src="/scene-holo.webp"
+				alt=""
+				width="2400"
+				height="1350"
+				decoding="async"
+				class="holo absolute inset-0 size-full object-cover will-change-transform"
+			/>
+		</div>
 
 		<svg id="dp-svg" class="absolute inset-0 size-full" aria-hidden="true">
 			<g id="dp-g" transform="translate(720 405) scale(1.87) translate(-100 -50)">
@@ -41,6 +51,25 @@ const PLATE = `M-3000 -3000H3000V3000H-3000Z${DP_PATH}`;
 		</div>
 	</div>
 </section>
+
+<style>
+	.holo {
+		animation:
+			holo-float 6s ease-in-out infinite,
+			holo-pulse 3.2s ease-in-out infinite;
+	}
+	@keyframes holo-float {
+		0%, 100% { transform: translate3d(0, 0, 0); }
+		50% { transform: translate3d(0, -0.9%, 0); }
+	}
+	@keyframes holo-pulse {
+		0%, 100% { opacity: 0.65; }
+		50% { opacity: 1; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.holo { animation: none; }
+	}
+</style>
 
 <script>
 	import { gsap } from 'gsap';
