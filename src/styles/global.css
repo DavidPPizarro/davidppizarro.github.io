@@ -89,11 +89,7 @@ h1 em, h2 em {
 
 /* Cursor-following neon spotlight */
 .spotlight {
-  background: radial-gradient(
-    560px circle at var(--mx, 50%) var(--my, 0%),
-    rgb(25 227 255 / 0.10),
-    transparent 60%
-  );
+  background: radial-gradient(closest-side, rgb(25 227 255 / 0.10), transparent);
 }
 
 /* Scroll reveal */
