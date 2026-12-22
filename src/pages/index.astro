@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import Button from '../components/Button.astro';
+import ScrollIntro from '../components/ScrollIntro.astro';
 import Marquee from '../components/Marquee.astro';
 import Stats from '../components/Stats.astro';
 import Stack from '../components/Stack.astro';
@@ -18,6 +19,8 @@ import MailIcon from '../icons/Mail.astro';
 	description="Ingeniero de Sistemas y desarrollador Full Stack: Java, Spring Boot, Angular y AWS. De Tarma, Perú."
 >
 	<main>
+		<ScrollIntro />
+
 		<!-- HERO -->
 		<section id="inicio" class="mx-auto flex min-h-[100svh] w-full max-w-5xl flex-col justify-center px-6 pt-32 pb-16">
 			<div class="reveal"><StatusBadge>Disponible para nuevos proyectos</StatusBadge></div>
