@@ -1,0 +1,23 @@
+---
+const ITEMS = [
+	'Java 21', 'Spring Boot', 'Angular', 'TypeScript', 'Microservicios', 'AWS',
+	'PostgreSQL', 'DynamoDB', 'Kafka', 'RabbitMQ', 'Redis', 'Docker', 'Astro', 'Python',
+];
+const loop = [...ITEMS, ...ITEMS];
+---
+
+<div
+	class="relative overflow-hidden border-y border-line py-5 [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]"
+	aria-label="Tecnologías"
+>
+	<ul class="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-2xl text-mute sm:text-3xl">
+		{
+			loop.map((item, i) => (
+				<li class="flex items-center gap-10" aria-hidden={i >= ITEMS.length ? 'true' : undefined}>
+					{item}
+					<span class="text-cyan">✦</span>
+				</li>
+			))
+		}
+	</ul>
+</div>

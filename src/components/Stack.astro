@@ -1,0 +1,44 @@
+---
+const GROUPS = [
+	{
+		title: 'Backend',
+		span: 'lg:col-span-2',
+		items: ['Java 17/21', 'Spring Boot', 'Spring Security', 'JPA/Hibernate', 'NestJS', 'Python', 'APIs REST', 'WebSockets', 'Microservicios'],
+	},
+	{
+		title: 'Frontend',
+		span: '',
+		items: ['Angular 15/20', 'TypeScript', 'RxJS', 'Signals', 'Astro', 'React', 'Tailwind CSS'],
+	},
+	{
+		title: 'AWS y mensajería',
+		span: '',
+		items: ['ECS', 'ECR', 'S3', 'CloudFront', 'SQS', 'SNS', 'CloudWatch', 'Kafka', 'RabbitMQ'],
+	},
+	{
+		title: 'Datos',
+		span: 'lg:col-span-2',
+		items: ['PostgreSQL', 'MySQL', 'DynamoDB', 'MongoDB', 'Redis'],
+	},
+	{
+		title: 'Calidad y DevOps',
+		span: 'lg:col-span-3',
+		items: ['JUnit', 'Mockito', 'Jest', 'SonarQube', 'Docker', 'GitHub Actions', 'GitLab CI', 'Arquitectura hexagonal', 'Clean Architecture', 'SOLID'],
+	},
+];
+---
+
+<div class="grid gap-4 lg:grid-cols-3">
+	{
+		GROUPS.map((g, i) => (
+			<article class={`glow-card reveal rounded-lg p-6 sm:p-7 ${g.span}`} style={`--d:${i * 80}ms`}>
+				<h3 class="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-cyan">{g.title}</h3>
+				<ul class="flex flex-wrap gap-2">
+					{g.items.map((item) => (
+						<li class="rounded-full border border-line bg-white/[0.03] px-3 py-1.5 text-sm text-bone/90">{item}</li>
+					))}
+				</ul>
+			</article>
+		))
+	}
+</div>

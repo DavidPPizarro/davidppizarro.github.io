@@ -1,69 +1,96 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Badge from "../components/Badge.astro";
-import LinkedIn from "../icons/LinkedIn.astro";
-import SocialPill from '../components/SocialPill.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import Button from '../components/Button.astro';
+import Marquee from '../components/Marquee.astro';
+import Stats from '../components/Stats.astro';
+import Stack from '../components/Stack.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import LinkedIn from '../icons/LinkedIn.astro';
 import GitHubIcon from '../icons/GitHub.astro';
 import MailIcon from '../icons/Mail.astro';
-import Experience from '../components/Experience.astro';
-import SectionContainer from '../components/SectionContainer.astro';
-import BriefCase from '../icons/BriefCase.astro';
-import CodeIcon from '../icons/Code.astro';
-import Projects from '../components/Projects.astro';
 ---
 
-<Layout 
-title="Porfolio de David Pizarro - Desarrollador Backend" 
-description="Desarrollador con ánimos de poder crear herramientas útiles.">
+<Layout
+	title="David Pizarro — Desarrollador Full Stack"
+	description="Ingeniero de Sistemas y desarrollador Full Stack: Java, Spring Boot, Angular y AWS. De Tarma, Perú."
+>
+	<main>
+		<!-- HERO -->
+		<section id="inicio" class="mx-auto flex min-h-[100svh] w-full max-w-5xl flex-col justify-center px-6 pt-32 pb-16">
+			<div class="reveal"><StatusBadge>Disponible para nuevos proyectos</StatusBadge></div>
 
-	<main class="px-4">
-		<SectionContainer class="py-44 pb-32">
-			<img 
-			class="rounded-full size-12 mb-4"
-			src="/images/davlogo.png" 
-			alt="david photo"
-			/>	
-			<h1 class="text-white text-3xl md:text-4xl lg:text-5xl font-bold flex flex-row gap-x-4 pb-6 lg:pb-10">
-				Hey, soy David Pizarro 
-				<a 
-				href="https://linkelin.com/davidpizarro"
-				target="_blank"
-				rel="noopener"
-				class="flex justify-center items-center"><Badge>Disponible para trabajar</Badge></a>
-			</h1>		
-			<h2 class="text-xl lg:text-2xl text-wrap max-w-[700px]">		
-				<span class="opacity-75">Entusiasta de la programación.</span> <span class="text-yellow-200/90">Desarrollador backend.</span> <span class="text-red-200/90">De Tarma Perú.</span>
-			</h2>
+			<h1 class="reveal mt-8 font-display text-[clamp(3.2rem,11vw,9rem)] leading-[0.92] tracking-tight text-bone" style="--d:100ms">
+				<span class="glitch" data-text="David">David</span><br />
+				<em>Pizarro</em>
+			</h1>
 
-			<nav class="flex gap-4 mt-8 flex-wrap">		
-				<SocialPill href="https://www.linkedin.com/in/davidpizarro151/">
-					<LinkedIn class="size-4 md:size-6"/>
-					LinkedIn
-				</SocialPill>			
-				<SocialPill href="https://github.com/DavidPPizarro">
-					<GitHubIcon class="size-4 md:"/>
+			<p class="reveal mt-8 max-w-2xl text-pretty text-lg leading-relaxed text-mute sm:text-xl" style="--d:220ms">
+				Desarrollador <span class="text-bone">Full Stack</span> con casi 3 años construyendo microservicios en{' '}
+				<span class="text-bone">Java y Spring Boot</span>, interfaces en <span class="text-bone">Angular</span> y
+				sistemas en la nube con <span class="text-bone">AWS</span>. Desde Tarma, Perú.
+			</p>
+
+			<div class="reveal mt-10 flex flex-wrap gap-3" style="--d:340ms">
+				<Button href="mailto:paulpizarro151@gmail.com" variant="primary" external={false}>
+					<MailIcon slot="icon" />
+					Hablemos
+				</Button>
+				<Button href="https://github.com/DavidPPizarro">
+					<GitHubIcon slot="icon" />
 					GitHub
-				</SocialPill>		
-				<SocialPill href="mailto:paulpizarro151@gmail.com">
-					<MailIcon class="size-4 lg:"/>
-					paulpizarro151@gmail.com
-				</SocialPill>	
-			</nav>
-		</SectionContainer>
+				</Button>
+				<Button href="https://www.linkedin.com/in/davidpizarro151/">
+					<LinkedIn slot="icon" />
+					LinkedIn
+				</Button>
+			</div>
+		</section>
 
-		<SectionContainer id="experiencia">
-			<h2 class="text-3xl font-semibold mb-6 flex gap-x-3 items-center">
-				<BriefCase class="size-7"/>
-				Proyectos Académicos
-			</h2>
+		<Marquee />
+
+		<!-- STATS -->
+		<section class="mx-auto w-full max-w-5xl px-6 py-24">
+			<Stats />
+		</section>
+
+		<!-- STACK -->
+		<section id="sobre-mi" class="mx-auto w-full max-w-5xl px-6 py-24">
+			<SectionHeading index="01" eyebrow="Stack" title="Herramientas con las que" accent="construyo." />
+			<Stack />
+		</section>
+
+		<!-- EXPERIENCE -->
+		<section id="experiencia" class="mx-auto w-full max-w-5xl px-6 py-24">
+			<SectionHeading index="02" eyebrow="Experiencia" title="Dónde he" accent="trabajado." />
 			<Experience />
-		</SectionContainer>
-		<SectionContainer id="proyectos">
-			<h2 class="text-3xl font-semibold mb-6 flex gap-x-3 items-center">
-				<CodeIcon class="size-7"/>
-				Proyectos
-			</h2>
+		</section>
+
+		<!-- PROJECTS -->
+		<section id="proyectos" class="mx-auto w-full max-w-5xl px-6 py-24">
+			<SectionHeading index="03" eyebrow="Proyectos" title="Cosas que" accent="he creado." />
 			<Projects />
-		</SectionContainer>
+		</section>
+
+		<!-- CONTACT -->
+		<section id="contacto" class="mx-auto w-full max-w-5xl px-6 py-24">
+			<div class="glow-card reveal overflow-hidden rounded-xl p-8 text-center sm:p-16">
+				<p class="font-mono text-xs uppercase tracking-[0.2em] text-cyan">04 — Contacto</p>
+				<h2 class="mx-auto mt-6 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight sm:text-7xl">
+					¿Tienes un proyecto en <em class="text-pink">mente?</em>
+				</h2>
+				<p class="mx-auto mt-6 max-w-xl text-pretty text-mute">
+					Estoy abierto a nuevas oportunidades y colaboraciones. Escríbeme y conversemos.
+				</p>
+				<a
+					href="mailto:paulpizarro151@gmail.com"
+					class="mt-10 inline-block break-all font-display text-2xl text-bone underline decoration-cyan decoration-2 underline-offset-8 transition hover:text-cyan sm:text-4xl"
+				>
+					paulpizarro151@gmail.com
+				</a>
+			</div>
+		</section>
 	</main>
 </Layout>

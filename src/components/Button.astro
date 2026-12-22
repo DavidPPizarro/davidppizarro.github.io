@@ -1,0 +1,27 @@
+---
+interface Props {
+	href: string;
+	variant?: 'primary' | 'ghost';
+	external?: boolean;
+}
+const { href, variant = 'ghost', external = true } = Astro.props;
+
+const styles = {
+	primary: 'bg-bone text-ink hover:bg-cyan',
+	ghost: 'border border-line bg-white/[0.03] text-bone hover:border-white/25 hover:bg-white/[0.07]',
+};
+---
+
+<a
+	href={href}
+	target={external ? '_blank' : undefined}
+	rel={external ? 'noopener noreferrer' : undefined}
+	class:list={[
+		'group inline-flex items-center gap-2.5 rounded-full px-5 py-3 text-sm font-medium transition duration-300 active:scale-95',
+		styles[variant],
+	]}
+>
+	<span class="size-4 [&>svg]:size-full"><slot name="icon" /></span>
+	<slot />
+	<span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+</a>

@@ -1,0 +1,20 @@
+---
+interface Props {
+	index: string;
+	eyebrow: string;
+	title: string;
+	accent: string;
+}
+const { index, eyebrow, title, accent } = Astro.props;
+---
+
+<div class="reveal mb-14">
+	<p class="mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-cyan">
+		<span>{index}</span>
+		<span class="h-px w-10 bg-cyan/50"></span>
+		<span>{eyebrow}</span>
+	</p>
+	<h2 class="font-display text-4xl leading-[1.05] tracking-tight text-bone sm:text-6xl">
+		{title} <em class="text-pink">{accent}</em>
+	</h2>
+</div>
